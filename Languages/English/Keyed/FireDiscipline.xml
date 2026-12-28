@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <FD_SettingsCategory>Fire and Hazard Discipline</FD_SettingsCategory>
+  <FD_SectionSealing>Apparel Sealing Bonuses</FD_SectionSealing>
+  <FD_EnableApparelSealing>Enable sealed-apparel bonuses</FD_EnableApparelSealing>
+  <FD_SealingFlammabilityOffset>Flammability offset (sealed): {0}</FD_SealingFlammabilityOffset>
+  <FD_SealingVacuumOffset>Vacuum resistance offset (sealed, Odyssey): {0}</FD_SealingVacuumOffset>
+  <FD_OdysseyInactiveNote>Odyssey DLC inactive: vacuum resistance bonus is disabled.</FD_OdysseyInactiveNote>
+  <FD_SealedBodyArmor>Sealed Body Armor ({0})</FD_SealedBodyArmor>
+  <FD_SealedHelmets>Sealed Helmets ({0})</FD_SealedHelmets>
+  <FD_SearchPlaceholder>Filter by label, defName, @mod or #mod</FD_SearchPlaceholder>
+  <FD_ShowAllApparel>Show all apparel</FD_ShowAllApparel>
+  <FD_ResetDefaults>Reset Defaults</FD_ResetDefaults>
+  <FD_StatPartSealFlammability>Sealed apparel bonus</FD_StatPartSealFlammability>
+  <FD_StatPartSealVacuum>Sealed apparel bonus</FD_StatPartSealVacuum>
+
+  <FD_SectionAutoBeat>Automatic Fire-Beating Discipline</FD_SectionAutoBeat>
+  <FD_SuppressAutoBeatFire>Suppress auto-beat fire for fireproof pawns</FD_SuppressAutoBeatFire>
+  <FD_SuppressAutoBeatFireOnlyDrafted>Colonists: suppress only when drafted</FD_SuppressAutoBeatFireOnlyDrafted>
+  <FD_SuppressAutoBeatFireNonColonists>Suppress for non-colonists / mechanoids</FD_SuppressAutoBeatFireNonColonists>
+  <FD_FireIgnoreThreshold>Fireproof flammability threshold: {0}</FD_FireIgnoreThreshold>
+
+  <FD_SectionPathing>Fire Pathfinding Exemption (Restart to toggle patches)</FD_SectionPathing>
+  <FD_EnableFirePathBypass>Enable fire pathfinding bypass</FD_EnableFirePathBypass>
+  <FD_FireBypassThreshold>Path bypass flammability threshold: {0}</FD_FireBypassThreshold>
+  <FD_IgnoreFireOnlyDangerCells>Ignore fire-only danger cells (keep gas/traps)</FD_IgnoreFireOnlyDangerCells>
+</LanguageData>

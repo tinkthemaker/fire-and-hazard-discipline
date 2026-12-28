@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="FireDiscipline.Core/FireDiscipline.Core.csproj" />
+  <Project Path="FireDiscipline/FireDiscipline.csproj" />
+  <Project Path="FireDiscipline.Tests/FireDiscipline.Tests.csproj" />
+</Solution>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Fire and Hazard Discipline</name>
+  <author>tinkthemaker</author>
+  <packageId>tinkthemaker.fireandhazarddiscipline</packageId>
+  <modVersion>1.0.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+    <li>oskarpotocki.vanillafactionsexpanded.core</li>
+    <li>vanillaexpanded.vfesecurity</li>
+    <li>tinkthemaker.tacticalorders</li>
+  </loadAfter>
+  <description>Clean-room RimWorld 1.7 mod providing sealed-apparel flammability and vacuum bonuses via additive StatParts, non-flammable auto-beat-fire suppression that preserves drafted ranged/Party Hunting hooks, and zero-stall fire pathfinding exemption for fireproof pawns.</description>
+</ModMetaData>

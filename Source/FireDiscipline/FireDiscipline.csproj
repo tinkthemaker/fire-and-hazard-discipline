@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>FireDiscipline</AssemblyName>
+    <RootNamespace>FireDiscipline</RootNamespace>
+    <OutputPath>..\..\1.7\Assemblies\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="$(RimWorldRefVersion)" />
+    <PackageReference Include="Lib.Harmony" Version="$(HarmonyVersion)" ExcludeAssets="runtime" />
+    <PackageReference Include="Krafs.Publicizer" Version="$(PublicizerVersion)">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <Publicize Include="Assembly-CSharp" />
+    <DoNotPublicize Include="Assembly-CSharp:Verse.MapEvents" />
+    <ProjectReference Include="..\FireDiscipline.Core\FireDiscipline.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <RimWorldModsDir Condition="'$(RimWorldModsDir)' == ''">$(RIMWORLD_MODS_DIR)</RimWorldModsDir>
+    <ModSrcDir>$(MSBuildProjectDirectory)\..\..</ModSrcDir>
+    <ModDeployDir>$(RimWorldModsDir)\FireDiscipline</ModDeployDir>
+  </PropertyGroup>
+
+  <Target Name="DeployToRimWorld" AfterTargets="Build" Condition="'$(SkipRimWorldDeploy)' != 'true' and '$(RimWorldModsDir)' != '' and Exists('$(RimWorldModsDir)')">
+    <ItemGroup>
+      <_FDAbout Include="$(ModSrcDir)\About\**\*.*" />
+      <_FDPatches Include="$(ModSrcDir)\Patches\**\*.*" />
+      <_FDLang Include="$(ModSrcDir)\Languages\**\*.*" />
+      <_FDAsm Include="$(ModSrcDir)\1.7\Assemblies\*.dll" />
+      <_FDLoad Include="$(ModSrcDir)\LoadFolders.xml" />
+    </ItemGroup>
+    <RemoveDir Directories="$(ModDeployDir)\Patches;$(ModDeployDir)\Languages;$(ModDeployDir)\1.7" />
+    <Copy SourceFiles="@(_FDAbout)" DestinationFiles="@(_FDAbout->'$(ModDeployDir)\About\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_FDPatches)" DestinationFiles="@(_FDPatches->'$(ModDeployDir)\Patches\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(_FDLang)" DestinationFiles="@(_FDLang->'$(ModDeployDir)\Languages\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(_FDAsm)" DestinationFolder="$(ModDeployDir)\1.7\Assemblies" />
+    <Copy SourceFiles="@(_FDLoad)" DestinationFolder="$(ModDeployDir)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="[Fire and Hazard Discipline] deployed to $(ModDeployDir)" />
+  </Target>
+</Project>
