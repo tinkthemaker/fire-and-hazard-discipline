@@ -29,9 +29,9 @@
   </incompatibleWith>
   <description>Fire and Hazard Discipline keeps fireproof colonists focused in combat and adds sealed-armor protection bonuses for RimWorld 1.7.
 
-- Sealed armor bonuses: Wearing a sealed body armor and helmet together lowers flammability by 25% and, with Odyssey installed, adds 15% vacuum resistance. Both armor and helmet lists are editable in mod settings, and clearing a list leaves it empty.
-- Drafted fire discipline: Fireproof colonists stop breaking formation or dropping drafted fire to beat out adjacent flames. Drafted hunting and melee/ranged combat mods keep working normally.
-- Fireproof pathfinding: A toggleable option lets fireproof pawns walk across burning tiles instead of detouring around them.
+- Sealed armor bonuses: Wearing a sealed body armor and helmet together lowers flammability by 25% and, with Odyssey installed, adds 15% vacuum resistance. Use Auto-Detect Modded Gear in settings to pull in sealed armor and vacsuits from your other mods; clearing a list leaves it empty.
+- Drafted fire discipline: Fireproof colonists stop breaking formation or dropping drafted fire to beat out adjacent flames, without interfering with drafted hunting or combat mods. Colonists who are actually on fire always extinguish themselves, and a drafted Hold Fire Discipline toggle lets you override it anytime.
+- Fireproof pathfinding: A toggleable option lets fireproof pawns walk across burning tiles instead of detouring around them, with configurable flammability threshold sliders in settings.
 
 Requires Harmony. Replaces Unburned and Do Not Avoid Fire.</description>
 </ModMetaData>

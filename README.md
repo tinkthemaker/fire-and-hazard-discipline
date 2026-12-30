@@ -5,9 +5,9 @@ RimWorld 1.7 mod that rewards sealed power armor, keeps fireproof colonists from
 Replaces **Unburned** and **Do Not Avoid Fire**. Requires **Harmony**.
 
 ## What it does
-- Sealed armor bonuses: Wearing both a sealed body armor and a sealed helmet lowers flammability (25% by default) and, with Odyssey installed, adds vacuum resistance (15% by default). Edit the armor and helmet lists in mod settings; if you clear a list, it stays empty.
-- Auto-beat-fire discipline: Fireproof pawns stop rushing over to beat out adjacent flames while holding position or fighting. Leaves drafted hunting and melee/ranged combat mods intact.
-- Fire pathing exemption (toggleable): Lets fireproof pawns walk through burning tiles instead of detouring around fire.
+- Sealed armor bonuses: Wearing both a sealed body armor and a sealed helmet lowers flammability (25% by default) and, with Odyssey installed, adds vacuum resistance (15% by default). Shows an active sealed-suit line in the pawn inspect pane and includes an **Auto-Detect Modded Gear** button in settings. Clearing a list leaves it empty.
+- Auto-beat-fire discipline: Fireproof pawns stop rushing over to beat out adjacent flames while holding position or fighting, while pawns who are actually on fire always extinguish themselves. Includes a drafted **Hold fire discipline** toggle gizmo to override on the fly.
+- Fire pathing exemption (toggleable): Lets fireproof pawns walk through burning tiles instead of detouring around fire, with editable flammability threshold sliders in mod settings.
 
 ## Build & Test
 

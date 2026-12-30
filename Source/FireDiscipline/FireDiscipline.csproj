@@ -26,13 +26,15 @@
       <_FDAbout Include="$(ModSrcDir)\About\**\*.*" />
       <_FDPatches Include="$(ModSrcDir)\Patches\**\*.*" />
       <_FDLang Include="$(ModSrcDir)\Languages\**\*.*" />
+      <_FDTex Include="$(ModSrcDir)\Textures\**\*.*" />
       <_FDAsm Include="$(ModSrcDir)\1.7\Assemblies\*.dll" />
       <_FDLoad Include="$(ModSrcDir)\LoadFolders.xml" />
     </ItemGroup>
-    <RemoveDir Directories="$(ModDeployDir)\Patches;$(ModDeployDir)\Languages;$(ModDeployDir)\1.7" />
+    <RemoveDir Directories="$(ModDeployDir)\Patches;$(ModDeployDir)\Languages;$(ModDeployDir)\Textures;$(ModDeployDir)\1.7" />
     <Copy SourceFiles="@(_FDAbout)" DestinationFiles="@(_FDAbout->'$(ModDeployDir)\About\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(_FDPatches)" DestinationFiles="@(_FDPatches->'$(ModDeployDir)\Patches\%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(_FDLang)" DestinationFiles="@(_FDLang->'$(ModDeployDir)\Languages\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(_FDTex)" DestinationFiles="@(_FDTex->'$(ModDeployDir)\Textures\%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(_FDAsm)" DestinationFolder="$(ModDeployDir)\1.7\Assemblies" />
     <Copy SourceFiles="@(_FDLoad)" DestinationFolder="$(ModDeployDir)" SkipUnchangedFiles="true" />
     <Message Importance="high" Text="[Fire and Hazard Discipline] deployed to $(ModDeployDir)" />

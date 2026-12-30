@@ -29,6 +29,9 @@ public sealed class FireDisciplineMod : Mod
         // Toggle-gated, assembly-scoped class processors (never zero-arg PatchAll).
         harmony.CreateClassProcessor(typeof(Patch_AutoBeatFire)).Patch();
         harmony.CreateClassProcessor(typeof(Patch_ApparelTracking)).Patch();
+        harmony.CreateClassProcessor(typeof(Patch_PawnInspectSealed)).Patch();
+        harmony.CreateClassProcessor(typeof(Patch_PawnFireDisciplineGizmo)).Patch();
+        harmony.CreateClassProcessor(typeof(Patch_DraftedClearOverride)).Patch();
         if (Settings.Config.EnableFirePathBypass)
         {
             harmony.CreateClassProcessor(typeof(Patch_FirePathBypass)).Patch();
@@ -47,7 +50,7 @@ public sealed class FireDisciplineMod : Mod
     {
         FireDisciplineConfig cfg = Settings.Config;
         Listing_Standard listing = new();
-        Rect topRect = new(inRect.x, inRect.y, inRect.width, 300f);
+        Rect topRect = new(inRect.x, inRect.y, inRect.width, 344f);
         listing.Begin(topRect);
 
         listing.Label("FD_SectionSealing".Translate());
@@ -82,6 +85,9 @@ public sealed class FireDisciplineMod : Mod
         listing.CheckboxLabeled("FD_SuppressAutoBeatFireNonColonists".Translate(), ref nonColonists);
         cfg.SuppressAutoBeatFireNonColonists = nonColonists;
 
+        listing.Label("FD_FireIgnoreThreshold".Translate(cfg.FireIgnoreThreshold.ToStringPercent()));
+        cfg.FireIgnoreThreshold = listing.Slider(cfg.FireIgnoreThreshold, 0f, 0.5f);
+
         listing.GapLine();
         listing.Label("FD_SectionPathing".Translate());
         bool pathBypass = cfg.EnableFirePathBypass;
@@ -92,13 +98,22 @@ public sealed class FireDisciplineMod : Mod
         listing.CheckboxLabeled("FD_IgnoreFireOnlyDangerCells".Translate(), ref ignoreFireOnlyDanger);
         cfg.IgnoreFireOnlyDangerCells = ignoreFireOnlyDanger;
 
+        listing.Label("FD_FireBypassThreshold".Translate(cfg.FireBypassFlammabilityThreshold.ToStringPercent()));
+        cfg.FireBypassFlammabilityThreshold = listing.Slider(cfg.FireBypassFlammabilityThreshold, 0f, 0.5f);
+
         listing.End();
 
-        float listTop = inRect.y + 306f;
+        float listTop = inRect.y + 350f;
         float toolbarHeight = 28f;
         Rect toolbarRect = new(inRect.x, listTop, inRect.width, toolbarHeight);
-        Rect toggleRect = new(toolbarRect.x, toolbarRect.y, 220f, toolbarRect.height);
+        Rect toggleRect = new(toolbarRect.x, toolbarRect.y, 200f, toolbarRect.height);
         Widgets.CheckboxLabeled(toggleRect, "FD_ShowAllApparel".Translate(), ref showAllApparel);
+        Rect detectRect = new(toolbarRect.xMax - 370f, toolbarRect.y, 210f, toolbarRect.height);
+        if (Widgets.ButtonText(detectRect, "FD_AutoDetectGear".Translate()))
+        {
+            var (addedBodies, addedHelmets) = FireDisciplineUtility.AutoDetectModdedSealedApparel();
+            Messages.Message("FD_AutoDetectResult".Translate(addedBodies, addedHelmets), MessageTypeDefOf.TaskCompletion, historical: false);
+        }
         Rect resetRect = new(toolbarRect.xMax - 150f, toolbarRect.y, 150f, toolbarRect.height);
         if (Widgets.ButtonText(resetRect, "FD_ResetDefaults".Translate()))
         {

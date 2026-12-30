@@ -7,9 +7,11 @@ public static class AutoBeatFirePolicy
         float flammability,
         bool isColonist,
         bool isDrafted,
-        FireDisciplineConfig config)
+        FireDisciplineConfig config,
+        bool isSelfBurning = false,
+        bool manualAllowBeatFireOverride = false)
     {
-        if (!config.SuppressAutoBeatFire)
+        if (!config.SuppressAutoBeatFire || isSelfBurning || manualAllowBeatFireOverride)
         {
             return false;
         }

@@ -10,9 +10,14 @@
   <FD_SealedHelmets>Sealed Helmets ({0})</FD_SealedHelmets>
   <FD_SearchPlaceholder>Filter by label, defName, @mod or #mod</FD_SearchPlaceholder>
   <FD_ShowAllApparel>Show all apparel</FD_ShowAllApparel>
+  <FD_AutoDetectGear>Auto-Detect Modded Gear</FD_AutoDetectGear>
+  <FD_AutoDetectResult>Added {0} body armor and {1} helmet(s) to sealed lists.</FD_AutoDetectResult>
   <FD_ResetDefaults>Reset Defaults</FD_ResetDefaults>
   <FD_StatPartSealFlammability>Sealed apparel bonus</FD_StatPartSealFlammability>
   <FD_StatPartSealVacuum>Sealed apparel bonus</FD_StatPartSealVacuum>
+  <FD_InspectSealedActive>Sealed suit active (fire/vacuum bonus)</FD_InspectSealedActive>
+  <FD_GizmoHoldDiscipline>Hold fire discipline</FD_GizmoHoldDiscipline>
+  <FD_GizmoHoldDisciplineDesc>While enabled, this fireproof colonist stays focused instead of beating out adjacent fires. Toggle off to allow normal fire-beating while drafted.</FD_GizmoHoldDisciplineDesc>
 
   <FD_SectionAutoBeat>Automatic Fire-Beating Discipline</FD_SectionAutoBeat>
   <FD_SuppressAutoBeatFire>Suppress auto-beat fire for fireproof pawns</FD_SuppressAutoBeatFire>

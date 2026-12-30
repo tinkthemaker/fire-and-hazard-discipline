@@ -163,4 +163,29 @@ public sealed class FireDisciplineTests
         Assert.Contains("Odyssey", vacXml);
         Assert.Contains("StatPart_SealVacuum", vacXml);
     }
+
+    [Fact]
+    public void AutoBeatFirePolicy_NeverBlocksSelfBurningOrManualOverride()
+    {
+        var cfg = new FireDisciplineConfig
+        {
+            SuppressAutoBeatFire = true,
+            SuppressAutoBeatFireOnlyDrafted = true,
+            SuppressAutoBeatFireNonColonists = true,
+            FireIgnoreThreshold = 0.01f
+        };
+
+        Assert.True(AutoBeatFirePolicy.ShouldSuppressAutoBeatFire(true, 0.0f, true, true, cfg));
+        Assert.False(AutoBeatFirePolicy.ShouldSuppressAutoBeatFire(true, 0.0f, true, true, cfg, isSelfBurning: true));
+        Assert.False(AutoBeatFirePolicy.ShouldSuppressAutoBeatFire(true, 0.0f, true, true, cfg, manualAllowBeatFireOverride: true));
+    }
+
+    [Fact]
+    public void SealedApparelDetector_ClassifiesHighTechAndVacGearWhileIgnoringCloth()
+    {
+        Assert.Equal(SealedSlot.Body, SealedApparelDetector.DetectSlot(new("VAE_Apparel_HeavyMarine", "Heavy marine armor", true, false, 5, 0f, 1.15f)));
+        Assert.Equal(SealedSlot.Helmet, SealedApparelDetector.DetectSlot(new("Mod_VacHelmet", "EVA Helmet", false, true, 4, 0.45f, 0.30f)));
+        Assert.Equal(SealedSlot.None, SealedApparelDetector.DetectSlot(new("Apparel_Parka", "Parka", true, false, 2, 0f, 0.05f)));
+        Assert.Equal(SealedSlot.None, SealedApparelDetector.DetectSlot(new("Apparel_FlakVest", "Flak vest", true, false, 4, 0f, 1.0f)));
+    }
 }
