@@ -1,5 +1,7 @@
 # Fire and Hazard Discipline
 
+![Fire and Hazard Discipline animated preview](Media/Preview.gif)
+
 RimWorld 1.7 mod that rewards sealed power armor, keeps fireproof colonists from dropping drafted fire to beat out flames, and lets them path across burning tiles.
 
 Replaces **Unburned** and **Do Not Avoid Fire**. Requires **Harmony**.
